@@ -2,7 +2,7 @@
 
 A convolutional neural network that sorts dermatoscope images into seven kinds of skin lesion, built with Python, TensorFlow and OpenCV.
 
-> **This is a learning project, not a medical tool.** Do not use it to diagnose anything. See a doctor about any skin change that worries you.
+> **For education only.** This project has no medical or clinical evidence behind it and has not been reviewed by doctors. Do not use it to diagnose anything. See a doctor about any skin change that worries you.
 
 ## How it works
 
@@ -20,7 +20,25 @@ The classes are actinic keratosis, basal cell carcinoma, benign keratosis, derma
 
 ## Results
 
-Not published yet. Training writes `metrics.json` and `confusion_matrix.png` to the `results` folder, and the numbers will be added here after a full run.
+Measured on the 2,005 test images after one full training run on a Google Colab T4 GPU.
+
+| Measure | Result |
+| --- | --- |
+| Accuracy | 74.7% |
+| Always guessing the most common class | 66.9% |
+| Balanced accuracy | 61.8% |
+
+| Class | Recall |
+| --- | --- |
+| Vascular lesion | 86.2% |
+| Melanocytic nevus | 82.8% |
+| Actinic keratosis | 65.2% |
+| Benign keratosis | 59.1% |
+| Melanoma | 57.4% |
+| Basal cell carcinoma | 51.5% |
+| Dermatofibroma | 30.4% |
+
+The model misses about 4 in 10 melanomas, which is far from good enough for medical use.
 
 ## Run it
 
