@@ -34,9 +34,10 @@ cd skin-disease-classifier
 pip install -r requirements.txt
 python train.py
 python predict.py lesion.jpg
+python export_web.py
 ```
 
-The dataset downloads on the first run and is checked against its published checksum.
+The dataset downloads on the first run and is checked against its published checksum. `export_web.py` saves the model as ONNX, with random test samples, for a browser demo.
 
 ## Tests
 

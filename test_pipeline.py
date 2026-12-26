@@ -52,4 +52,18 @@ def test_training_runs_end_to_end(tmp_path):
     subprocess.run([sys.executable, "train.py", "--epochs", "2", "--data", str(tmp_path / "fake.npz"),
                     "--model", model, "--results", str(tmp_path / "results")], check=True)
     assert (tmp_path / "results" / "confusion_matrix.png").exists()
+    subprocess.run([sys.executable, "export_web.py", "--model", model, "--data", str(tmp_path / "fake.npz"),
+                    "--results", str(tmp_path / "results"), "--out", str(tmp_path / "web")], check=True)
+    assert (tmp_path / "web" / "skin.onnx").exists()
     subprocess.run([sys.executable, "predict.py", str(tmp_path / "one.png"), "--model", model], check=True)
+
+
+def test_exported_model_matches_the_original():
+    import onnxruntime
+    from export_web import to_onnx
+    model = build_model()
+    images = np.random.default_rng(1).integers(0, 255, (3, SIZE, SIZE, 3)).astype(np.float32)
+    model.fit(images, np.array([0, 1, 2]), epochs=1, verbose=0)
+    session = onnxruntime.InferenceSession(to_onnx(model).SerializeToString())
+    exported = session.run(None, {"image": images.transpose(0, 3, 1, 2)})[0]
+    assert np.allclose(exported, model.predict(images, verbose=0), atol=1e-4)
